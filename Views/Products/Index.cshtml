@@ -1,0 +1,54 @@
+
+@model List<Shop.Models.Product>
+    <form method="get" asp-controller="Products" asp-action="Index">
+    <input type="text" name="search" placeholder="Search products..." />
+    <button type="submit">Search</button>
+    </form>
+
+<div>
+    <a asp-controller="Products" asp-action="Index">All Products</a> |
+
+    <a asp-controller="Products" asp-action="Index" asp-route-category="Electronics">
+        Electronics
+    </a> |
+
+    <a asp-controller="Products" asp-action="Index" asp-route-category="Accessories">
+        Accessories
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No products found</p>
+}
+
+<h1>Products List</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Id</td>
+               <td>
+    <a asp-controller="Products"
+       asp-action="Details"
+       asp-route-id="@product.Id">
+        @product.Name
+    </a>
+</td>
+                <td>@product.Price</td>
+                <td>@product.Category</td>
+            </tr>
+        }
+    </tbody>
+</table>

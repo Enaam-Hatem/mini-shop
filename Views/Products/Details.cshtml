@@ -1,0 +1,19 @@
+
+@model Shop.Models.Product
+
+<h1>Product Details</h1>
+
+<div>
+    <h3>@Model.Name</h3>
+
+    <p><strong>Product ID:</strong> @Model.Id</p>
+
+    <p><strong>Price:</strong> @Model.Price</p>
+
+    <p><strong>Category:</strong> @Model.Category</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+</div>
+
+<a asp-controller="Products" asp-action="Index">
+    Back to Products
+</a>
